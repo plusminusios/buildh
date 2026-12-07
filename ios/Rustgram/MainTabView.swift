@@ -19,7 +19,7 @@ struct MainTabView: View {
             }
             .tag(0)
 
-            ChatListView(model: model, archiveRequest: archiveRequest)
+            ChatListView(model: model)
                 .tabItem {
                     Label("Чаты", systemImage: selectedTab == 1 ? "bubble.left.and.bubble.right.fill" : "bubble.left.and.bubble.right")
                 }
