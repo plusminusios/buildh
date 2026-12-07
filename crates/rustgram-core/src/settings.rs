@@ -433,7 +433,7 @@ impl WsProxyBridge {
         };
         #[cfg(feature = "tdlib-ffi")]
         let factory: tg_ws_proxy::UpstreamFactory =
-            Arc::new(|| tg_ws_proxy::upstream::TdlibUpstream::new());
+            Arc::new(|| tg_ws_proxy::upstream::TdlibUpstream::new().map(|u| u as _));
         #[cfg(not(feature = "tdlib-ffi"))]
         let factory: tg_ws_proxy::UpstreamFactory = Arc::new(|| {
             Err("мост требует libtdjson: пересоберите ядро с фичей tdlib-ffi".to_string())
