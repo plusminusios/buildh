@@ -32,8 +32,18 @@ jobs:
                   text = re.sub(r'(?ms)^\[source\.[^\]]+\]\n.*?(?=^\[|\Z)', '', text)
                   text = re.sub(r'(?m)^\s*offline\s*=\s*true\s*$', 'offline = false', text)
                   p.write_text(text)
-                  print(f"Updated {name}:\n{text}")
           PY
+
+      - name: Cache Cargo dependencies and build
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: ${{ runner.os }}-${{ runner.arch }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-cargo-
 
       - name: Setup Rust iOS target
         run: rustup target add aarch64-apple-ios
@@ -42,6 +52,12 @@ jobs:
         run: |
           chmod +x scripts/*.sh
           ./scripts/build-ios-dependencies.sh
+
+      - name: Generate Xcode project via XcodeGen
+        run: |
+          command -v xcodegen >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
+          (cd ios && xcodegen generate)
+          ls -ld ios/Rustgram.xcodeproj
 
       - name: Build unsigned .app via Xcode
         run: |
@@ -56,6 +72,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY="" \
+            DEVELOPMENT_TEAM="" \
             build
 
       - name: Package unsigned IPA
