@@ -1,0 +1,247 @@
+=== 2026-12-07 07:39:58 build-linux.sh (Rustgram 1.3.0-b1) ===
+
+## Среда
+  ОС: Linux · Архитектура: x86_64
+  [OK] платформа Linux
+
+## Инструменты
+  [OK] cargo: cargo 1.100.1 (3acc79c0c 2026-11-05)
+  [OK] rustc: rustc 1.100.1 (20ddd0171 2026-11-25)
+  [OK] линкер cc: cc (Debian 14.2.0-19) 14.2.0
+
+## AutoFix (план → бэкап → правка → проверка)
+   Compiling tg-ws-proxy v1.3.0-b1 (/home/z/my-project/work/checkpoint/crates/tg-ws-proxy)
+   Compiling rustgram-plugins v1.3.0-b1 (/home/z/my-project/work/checkpoint/crates/rustgram-plugins)
+   Compiling rustgram-config v1.3.0-b1 (/home/z/my-project/work/checkpoint/crates/rustgram-config)
+   Compiling rustgram-core v1.3.0-b1 (/home/z/my-project/work/checkpoint/crates/rustgram-core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.55s
+   Compiling rustgram-core v1.3.0-b1 (/home/z/my-project/work/checkpoint/crates/rustgram-core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.59s
+     Running `target/debug/uniffi-bindgen generate --library /home/z/my-project/work/checkpoint/target/debug/librustgram_core.so --language swift --out-dir /home/z/my-project/work/checkpoint/ios/Rustgram/Generated`
+Warning: Unable to auto-format /home/z/my-project/work/checkpoint/ios/Rustgram/Generated/RustgramCore.swift using swift-format. Please make sure it is installed.
+# AutoFix — отчёт
+
+- Корень проекта: `/home/z/my-project/work/checkpoint`
+- Режим: исправление (--fix)
+- Время: 1796629207
+
+| Проверка | Результат |
+| --- | --- |
+| cargo workspace | OK |
+| версии крейтов | OK |
+| config/default/app.json | инфо: схема v2; тема liquid-morph; ws-proxy выкл |
+| config/themes | инфо: 3 встроенные темы; файлов-переопределений: 3 |
+| config/network/ws-proxy.json | OK |
+| биндинги UniFFI | ИСПРАВЛЕНО: биндинги регенерированы (исходники ядра новее) |
+| права скриптов | OK |
+| синтаксис скриптов | инфо: 8 скриптов, синтаксис ок |
+| каталоги | OK |
+| api_id/api_hash | инфо: api_id заполнен (значение не проверяется — оно ваше) |
+| vendor/td (TDLib) | инфо: TDLib 1.8.71 в вендоре |
+
+  [OK] AutoFix: критичных находок нет
+
+## Форматирование
+  [OK] cargo fmt --check
+
+## Clippy
+  [OK] clippy: 0 предупреждений (-D warnings)
+
+## cargo check
+  [OK] cargo check --workspace
+
+## Тесты (cargo test --workspace)
+
+running 8 tests
+........
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 18 tests
+..................
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+
+running 29 tests
+.............................
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.42s
+
+
+running 26 tests
+..........................
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+
+running 13 tests
+.............
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.62s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+  [OK] все тесты прошли
+
+## Сборка
+  [OK] debug
+  [OK] release
+
+## Артефакты
+  [OK] target/release/tg-ws-proxy (312K)
+  [OK] target/release/rustgram-autofix (852K)
+  [OK] librustgram_core собран
+  [OK] UniFFI-биндинги на месте
+
+## Итог
+# build-linux.sh — отчёт
+
+- Дата: 2026-12-07 07:41:10
+- ОС/архитектура: Linux / x86_64
+- rustc: rustc 1.100.1 (20ddd0171 2026-11-25)
+- Шагов успешно: 7 · с ошибками: 0
+- Режим: полный
+
+**Результат: УСПЕХ** — все шаги прошли
+=== 2026-12-07 19:10:31 build-linux.sh (Rustgram 1.3.0-b1) ===
+
+## Среда
+  ОС: Linux · Архитектура: x86_64
+  [OK] платформа Linux
+
+## Инструменты
+  [OK] cargo: cargo 1.100.1 (3acc79c0c 2026-11-05)
+  [OK] rustc: rustc 1.100.1 (20ddd0171 2026-11-25)
+  [OK] линкер cc: cc (GCC) 16.2.1 20260810
+
+## AutoFix (план → бэкап → правка → проверка)
+# AutoFix — отчёт
+
+- Корень проекта: `/home/plus_minus/rustgram-ios-merged`
+- Режим: исправление (--fix)
+- Время: 1796652637
+
+| Проверка | Результат |
+| --- | --- |
+| cargo workspace | OK |
+| версии крейтов | OK |
+| config/default/app.json | инфо: схема v2; тема liquid-morph; ws-proxy выкл |
+| config/themes | инфо: 3 встроенные темы; файлов-переопределений: 3 |
+| config/network/ws-proxy.json | OK |
+| биндинги UniFFI | OK |
+| права скриптов | OK |
+| синтаксис скриптов | инфо: 9 скриптов, синтаксис ок |
+| каталоги | OK |
+| api_id/api_hash | ТРЕБУЕТ ВНИМАНИЯ: api_id не заполнен: получите свои ключи на https://my.telegram.org/apps и впишите в ios/Rustgram/Telegram-Config.plist |
+| vendor/td (TDLib) | инфо: TDLib 1.8.71 в вендоре |
+
+## Что нужно решить человеку
+
+- **api_id/api_hash**: api_id не заполнен: получите свои ключи на https://my.telegram.org/apps и впишите в ios/Rustgram/Telegram-Config.plist
+
+AutoFix: есть находки, требующие внимания (1 шт.)
+  [ВНИМАНИЕ] AutoFix нашёл пункты, требующие внимания (см. logs/autofix-report.md)
+
+## Форматирование
+  Форматирование отличается — применяю cargo fmt (безопасный ремонт)
+error: 'cargo-fmt' is not installed for the toolchain 'stable-x86_64-unknown-linux-gnu'.
+help: run `rustup component add rustfmt` to install it
+=== 2026-12-07 19:10:59 build-linux.sh (Rustgram 1.3.0-b1) ===
+
+## Среда
+  ОС: Linux · Архитектура: x86_64
+  [OK] платформа Linux
+
+## Инструменты
+  [OK] cargo: cargo 1.100.1 (3acc79c0c 2026-11-05)
+  [OK] rustc: rustc 1.100.1 (20ddd0171 2026-11-25)
+  [OK] линкер cc: cc (GCC) 16.2.1 20260810
+
+## AutoFix (план → бэкап → правка → проверка)
+# AutoFix — отчёт
+
+- Корень проекта: `/home/plus_minus/rustgram-ios-merged`
+- Режим: исправление (--fix)
+- Время: 1796652659
+
+| Проверка | Результат |
+| --- | --- |
+| cargo workspace | OK |
+| версии крейтов | OK |
+| config/default/app.json | инфо: схема v2; тема liquid-morph; ws-proxy выкл |
+| config/themes | инфо: 3 встроенные темы; файлов-переопределений: 3 |
+| config/network/ws-proxy.json | OK |
+| биндинги UniFFI | OK |
+| права скриптов | OK |
+| синтаксис скриптов | инфо: 9 скриптов, синтаксис ок |
+| каталоги | OK |
+| api_id/api_hash | ТРЕБУЕТ ВНИМАНИЯ: api_id не заполнен: получите свои ключи на https://my.telegram.org/apps и впишите в ios/Rustgram/Telegram-Config.plist |
+| vendor/td (TDLib) | инфо: TDLib 1.8.71 в вендоре |
+
+## Что нужно решить человеку
+
+- **api_id/api_hash**: api_id не заполнен: получите свои ключи на https://my.telegram.org/apps и впишите в ios/Rustgram/Telegram-Config.plist
+
+AutoFix: есть находки, требующие внимания (1 шт.)
+  [ВНИМАНИЕ] AutoFix нашёл пункты, требующие внимания (см. logs/autofix-report.md)
+
+## Форматирование
+  [OK] cargo fmt --check
+
+## Clippy
+  [OK] clippy: 0 предупреждений (-D warnings)
+
+## cargo check
+  [OK] cargo check --workspace
+
+## Тесты пропущены (--fast)
+
+## Сборка
+  [OK] release (fast)
+
+## Артефакты
+  [OK] target/release/tg-ws-proxy (312K)
+  [OK] target/release/rustgram-autofix (852K)
+  [OK] librustgram_core собран
+  [OK] UniFFI-биндинги на месте
+
+## Итог
+# build-linux.sh — отчёт
+
+- Дата: 2026-12-07 19:11:32
+- ОС/архитектура: Linux / x86_64
+- rustc: rustc 1.100.1 (20ddd0171 2026-11-25)
+- Шагов успешно: 5 · с ошибками: 0
+- Режим: fast
+
+**Результат: УСПЕХ** — все шаги прошли

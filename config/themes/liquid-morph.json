@@ -1,0 +1,25 @@
+{
+  "id": "liquid-morph",
+  "name": "Liquid Morph",
+  "light": {
+    "accent": 1200030,
+    "canvas": 15660543,
+    "surface": 16777215,
+    "tone": 14609663,
+    "on_accent": 16777215
+  },
+  "dark": {
+    "accent": 9553407,
+    "canvas": 1120810,
+    "surface": 1911616,
+    "tone": 2506592,
+    "on_accent": 1512477
+  },
+  "corner_radius": 22.0,
+  "typography": "rounded",
+  "animation_response": 0.27,
+  "animation_damping": 0.62,
+  "dot_grid": false,
+  "glass": true,
+  "morph_shapes": true
+}

@@ -1,0 +1,190 @@
+   Compiling indexmap v2.14.2
+   Compiling serde v1.0.229
+   Compiling thiserror v2.0.21
+   Compiling futures-util v0.3.34
+   Compiling uniffi_internal_macros v0.33.0
+   Compiling tungstenite v0.30.0
+   Compiling tokio v1.54.1
+   Compiling rustgram-config v1.3.0-b1 (/home/z/my-project/work/src/crates/rustgram-config)
+   Compiling zip v2.6.1
+   Compiling uniffi_pipeline v0.33.0
+   Compiling uniffi_meta v0.33.0
+   Compiling toml v1.2.3+spec-1.1.0
+   Compiling tokio-tungstenite v0.30.0
+   Compiling tg-ws-proxy v1.3.0-b1 (/home/z/my-project/work/src/crates/tg-ws-proxy)
+   Compiling toml_datetime v0.7.5+spec-1.1.0
+   Compiling uniffi_core v0.33.0
+   Compiling toml v0.9.12+spec-1.1.0
+   Compiling cargo_metadata v0.23.1
+   Compiling uniffi_macros v0.33.0
+   Compiling rustgram-plugins v1.3.0-b1 (/home/z/my-project/work/src/crates/rustgram-plugins)
+   Compiling rustgram-autofix v1.3.0-b1 (/home/z/my-project/work/src/crates/rustgram-autofix)
+   Compiling uniffi v0.33.0
+   Compiling rustgram-core v1.3.0-b1 (/home/z/my-project/work/src/crates/rustgram-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.13s
+     Running unittests src/lib.rs (target/debug/build/rustgram-autofix/c3726b744e6af0ea/out/rustgram_autofix-c3726b744e6af0ea)
+
+running 8 tests
+test tests::broken_workspace_is_never_autorewritten ... ok
+test tests::check_mode_reports_broken_theme_but_does_not_touch_it ... ok
+test tests::fix_mode_creates_missing_default_and_network_configs ... ok
+test tests::fix_mode_restores_broken_theme_from_builtin ... ok
+test tests::fix_mode_chmods_scripts ... ok
+test tests::missing_plist_becomes_template_and_zero_api_id_is_flagged ... ok
+test tests::report_markdown_contains_all_checks ... ok
+test tests::version_mismatch_is_synced_by_fix ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/main.rs (target/debug/build/rustgram-autofix/2548d89556525b82/out/rustgram_autofix-2548d89556525b82)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/rustgram-config/3a5fe733d2247180/out/rustgram_config-3a5fe733d2247180)
+
+running 18 tests
+test tests::corrupted_config_recovers_from_backup ... ok
+test tests::corrupted_config_without_backup_falls_back_to_defaults ... ok
+test tests::defaults_are_valid_and_versioned ... ok
+test tests::future_schema_version_is_rejected_not_silently_downgraded ... ok
+test tests::import_validates_and_persists ... ok
+test tests::migration_v1_flat_theme_to_v2 ... ok
+test tests::network_defaults_match_documented_values ... ok
+test tests::registry_has_three_named_themes ... ok
+test tests::save_and_load_roundtrip_preserves_settings ... ok
+test tests::theme_json_schema_roundtrip ... ok
+test tests::theme_light_canvas_is_light_and_dark_canvas_is_dark ... ok
+test tests::theme_overrides_load_and_invalid_fall_back ... ok
+test tests::validation_clamps_out_of_range_values ... ok
+test themes::tonal_tests::hex_colors_parse ... ok
+test themes::tonal_tests::intensity_zero_desaturates ... ok
+test themes::tonal_tests::palette_is_deterministic ... ok
+test themes::tonal_tests::palette_light_steps_are_light_and_dark_steps_are_dark ... ok
+test tests::backups_rotate_and_keep_only_recent ... ok
+
+test result: ok. 18 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+     Running unittests src/lib.rs (target/debug/build/rustgram-core/e1159e79a24a1502/out/rustgram_core-e1159e79a24a1502)
+
+running 29 tests
+test tests::archived_chats_request_matches_tdlib_schema ... ok
+test tests::authorization_flow_sets_parameters_and_notifies_swift ... ok
+test tests::chat_history_response_is_merged_into_cache ... ok
+test tests::chat_updates_apply_position_preview_and_read_state ... ok
+test tests::closed_state_stops_the_worker ... ok
+test tests::chats_and_messages_are_cached_and_exposed_as_snapshots ... ok
+test tests::document_and_voice_messages_are_classified ... ok
+test tests::closing_state_is_not_treated_as_final_closed ... ok
+test tests::duplicate_auth_state_sends_set_tdlib_parameters_only_once ... ok
+test tests::empty_history_page_marks_history_exhausted ... ok
+test tests::failed_send_removes_only_the_failed_local_message ... ok
+test tests::invalid_phone_numbers_are_rejected ... ok
+test tests::invalid_phone_shows_error_and_is_not_sent ... ok
+test tests::forum_topics_are_loaded_and_exposed ... ok
+test tests::load_chats_requests_next_page_after_last_cached_chat ... ok
+test tests::media_without_local_file_is_downloaded_and_update_file_sets_path ... ok
+test tests::phone_numbers_are_normalized_to_international_format ... ok
+test tests::opening_chat_marks_incoming_messages_read ... ok
+test tests::photo_message_exposes_media_metadata ... ok
+test tests::presence_from_user_is_exposed_on_private_chat ... ok
+test tests::profile_exposes_phone_and_downloads_avatar ... ok
+test tests::register_user_request_matches_tdlib_schema ... ok
+test tests::retry_authorization_repeats_current_state_only_on_demand ... ok
+test tests::sending_message_shows_pending_then_replaces_it_with_real_id ... ok
+test tests::sending_missing_file_reports_error_without_local_message ... ok
+test tests::sending_photo_shows_local_preview_and_uses_input_file_local ... ok
+test tests::set_tdlib_parameters_error_does_not_auto_retry ... ok
+test tests::submitted_phone_is_normalized_before_sending ... ok
+test tests::topic_history_is_isolated_and_sent_with_topic_id ... ok
+
+test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.19s
+
+     Running unittests src/lib.rs (target/debug/build/rustgram-plugins/daf113991837b48b/out/rustgram_plugins-daf113991837b48b)
+
+running 26 tests
+test tests::android_imports_rejected_with_reason ... ok
+test tests::app_events_delivered ... ok
+test tests::cancel_strategy_blocks_send ... ok
+test tests::broken_template_falls_back_to_hint ... ok
+test tests::channel_manager_roundtrip ... ok
+test tests::custom_settings_row_rejected ... ok
+test tests::drawer_menu_rejected ... ok
+test tests::enable_requires_engine_enabled ... ok
+test tests::hello_without_name_shows_usage ... ok
+test tests::engine_off_skips_hooks ... ok
+test tests::interpreter_features_smoke ... ok
+test tests::invalid_metadata_rejected ... ok
+test tests::menu_items_register_and_invoke ... ok
+test tests::modify_final_stops_plugin_chain ... ok
+test tests::official_example_metadata_parses ... ok
+test tests::official_example_rewrites_hello_command ... ok
+test tests::pip_requirements_rejected_with_clear_error ... ok
+test tests::plugin_error_does_not_break_other_plugins ... ok
+test tests::pre_request_send_hook_alias_works ... ok
+test tests::remove_plugin_cleans_up ... ok
+test tests::settings_rows_render_all_supported_kinds ... ok
+test tests::template_setting_is_honored_and_persists ... ok
+test tests::too_new_sdk_rejected ... ok
+test tests::unsupported_tl_hook_rejected_with_reason ... ok
+test tests::zip_archive_plugin_installs ... ok
+test tests::infinite_loop_is_aborted_and_send_proceeds ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+     Running unittests src/lib.rs (target/debug/build/tg-ws-proxy/c5fec07c55e9a45d/out/tg_ws_proxy-c5fec07c55e9a45d)
+
+running 13 tests
+test backoff_tests::backoff_infinite_when_no_cap ... ok
+test backoff_tests::backoff_grows_caps_and_exhausts ... ok
+test backoff_tests::backoff_jitter_stays_in_bounds ... ok
+test tests::auto_extra_is_assigned_and_echoed ... ok
+test tests::auth_token_rejects_wrong_first_message ... ok
+test tests::heartbeat_pings_client_and_drops_silent_peer ... ok
+test tests::max_sessions_limit_rejects_extra_client ... ok
+test tests::oversize_frame_terminates_session ... ok
+test tests::request_response_multiplexed_by_extra ... ok
+test tests::stop_is_graceful_and_idempotent ... ok
+test tests::forwarder_reconnects_after_remote_restart ... ok
+test tests::updates_broadcast_to_all_sessions ... ok
+test tests::upstream_failure_triggers_reconnect_and_recovery ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.62s
+
+     Running unittests src/bin/tg-ws-proxy.rs (target/debug/build/tg-ws-proxy/e07bb6094cddb496/out/tg_ws_proxy-e07bb6094cddb496)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rustgram_autofix
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rustgram_config
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rustgram_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests rustgram_plugins
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+   Doc-tests tg_ws_proxy
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

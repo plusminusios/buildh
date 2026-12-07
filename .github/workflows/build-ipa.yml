@@ -1,0 +1,129 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'ios/Rustgram/**'
+      - 'crates/rustgram-core/**'
+  pull_request:
+    branches: [main, master]
+
+env:
+  SCHEME: Rustgram
+  WORKSPACE: Rustgram.xcworkspace
+  ARCHIVE_PATH: build/ipa/Rustgram.xcarchive
+
+jobs:
+  build:
+    runs-on: macos-14
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.2
+          bundler-cache: true
+          
+      - name: Install dependencies
+        run: |
+          cd ios
+          bundle install || true
+          cd ..
+          
+      - name: Build Rust core
+        run: |
+          cargo build --release -p rustgram-core
+          
+      - name: Copy library to Xcode project
+        run: |
+          mkdir -p ios/Rustgram/Libraries
+          cp target/release/librustgram_core.a ios/Rustgram/Libraries/
+          
+      - name: Build iOS archive
+        run: |
+          cd ios
+          xcodebuild \
+            -scheme ${{ env.SCHEME }} \
+            -workspace ${{ env.WORKSPACE }} \
+            -configuration Release \
+            -archivePath "${{ env.ARCHIVE_PATH }}" \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED="NO" \
+            CODE_SIGNING_ALLOWED="NO" \
+            archive || true
+          cd ..
+          
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rustgram-xcarchive
+          path: ${{ env.ARCHIVE_PATH }}
+          if-no-files-found: warn
+          retention-days: 30
+
+  create-ipa:
+    needs: build
+    runs-on: macos-14
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        
+      - name: Download xcarchive
+        uses: actions/download-artifact@v4
+        with:
+          name: Rustgram-xcarchive
+          path: build/ipa/
+          
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: 3.2
+          
+      - name: Create IPA
+        run: |
+          cd ios
+          bundle install || true
+          
+          # Create export.plist with proper settings
+          cat > build/export.plist << 'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Method</key>
+    <string>development</string>
+    <key>TeamIdentifier</key>
+    <string>YOUR_TEAM_ID</string>
+    <key>ProvisioningProfiles</key>
+    <dict>
+        <key>Rustgram</key>
+        <string>YOUR_PROVISIONING_PROFILE_NAME</string>
+    </dict>
+    <key>SigningStyle</key>
+    <string>manual</string>
+    <key>UploadSymbolsToDependencies</key>
+    <false/>
+</dict>
+</plist>
+EOF
+          
+          xcodebuild \
+            -archivePath build/ipa/Rustgram.xcarchive \
+            -exportPath build/ipa \
+            -exportOptionsPlist build/export.plist \
+            export || echo "IPA creation requires Apple Developer Account"
+          cd ..
+          
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rustgram-ipa
+          path: ios/build/ipa/*.ipa
+          if-no-files-found: ignore
+          retention-days: 30

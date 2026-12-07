@@ -1,0 +1,14 @@
+[workspace]
+members = [
+    "crates/rustgram-core",
+    "crates/rustgram-plugins",
+    "crates/rustgram-config",
+    "crates/tg-ws-proxy",
+    "crates/rustgram-autofix",
+]
+resolver = "2"
+
+[profile.release]
+opt-level = 2
+strip = true
+lto = "thin"

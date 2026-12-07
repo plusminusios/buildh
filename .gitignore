@@ -1,0 +1,17 @@
+/target/
+/vendor/
+ios/Rustgram/Libraries/
+ios/Rustgram/Generated/
+ios/Rustgram.xcodeproj/
+ios/*.xcworkspace/
+*.xcuserdatad/
+.DS_Store
+# Секреты и подпись — никогда в репозиторий/архив
+keychain/
+*.p12
+*.mobileprovision
+password.properties
+target/
+build/
+*.rs.bak
+ios/Rustgram/Libraries/libtdjson-static.xcframework/ios-arm64/libtdjson.a

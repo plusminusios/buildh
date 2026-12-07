@@ -1,0 +1,12 @@
+# Офлайн-сборка: все крейты crates.io лежат в vendor/crates.
+# cargo больше не обращается в сеть (добавьте --offline для гарантии).
+[source.crates-io]
+replace-with = "vendored-sources"
+
+[source.vendored-sources]
+directory = "vendor/crates"
+
+# Сеть не нужна и для git-зависимостей — их в дереве нет, поэтому
+# замена идёт только на локальный каталог.
+[net]
+offline = true

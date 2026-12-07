@@ -1,0 +1,21 @@
+platform :ios, '13.0'
+workspace File.dirname(__FILE__) + '/..'
+
+# Добавляем статическую библиотеку Rust
+project File.dirname(__FILE__) + '/../Rustgram.xcodeproj'
+
+target File.dirname(__FILE__) + '/../Rustgram/Rustgram.app/Frameworks/Rustgram.framework/Rustgram' do
+  pod 'Telegram', :modular_headers => true
+end
+
+target File.dirname(__FILE__) + '/../Rustgram' do
+  # Rust библиотека уже встроена как staticlib
+end
+
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '13.0'
+    end
+  end
+end

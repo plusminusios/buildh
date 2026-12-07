@@ -1,0 +1,124 @@
+=== 2026-12-07 21:38:44 build-ios-dependencies.sh ===
+info: component rust-std for target aarch64-apple-ios is up to date
+   Compiling cfg-if v1.0.5
+   Compiling serde_core v1.0.229
+   Compiling itoa v1.0.19
+   Compiling rand_core v0.10.1
+   Compiling typenum v1.20.1
+   Compiling bytes v1.12.2
+   Compiling memchr v2.8.3
+   Compiling log v0.4.35
+   Compiling libc v0.2.191
+   Compiling getrandom v0.4.3
+   Compiling zmij v1.0.23
+   Compiling thiserror v2.0.21
+   Compiling serde_json v1.0.157
+   Compiling simd-adler32 v0.3.10
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.2
+   Compiling crc32fast v1.5.6
+   Compiling const-oid v0.10.3
+   Compiling httparse v1.10.1
+   Compiling rustix v1.1.6
+   Compiling serde v1.0.229
+   Compiling anyhow v1.0.105
+   Compiling pin-project-lite v0.2.19
+   Compiling adler2 v2.0.1
+   Compiling once_cell v1.21.4
+   Compiling bitflags v2.13.2
+   Compiling camino v1.2.6
+   Compiling futures-core v0.3.34
+   Compiling slab v0.4.12
+   Compiling chacha20 v0.10.2
+   Compiling miniz_oxide v0.9.1
+   Compiling fastrand v2.5.0
+   Compiling futures-sink v0.3.34
+   Compiling futures-task v0.3.34
+   Compiling bumpalo v3.20.4
+   Compiling data-encoding v2.11.1
+   Compiling zip v2.6.1
+   Compiling static_assertions v1.1.0
+   Compiling heck v0.5.0
+   Compiling futures-util v0.3.34
+   Compiling errno v0.3.15
+   Compiling cpufeatures v0.3.1
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling http v1.6.0
+   Compiling uniffi_core v0.33.0
+   Compiling hybrid-array v0.4.15
+   Compiling rand v0.10.4
+   Compiling indexmap v2.14.2
+   Compiling tokio v1.54.1
+   Compiling zopfli v0.8.4
+   Compiling flate2 v1.1.11
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.12.1
+   Compiling tempfile v3.27.0
+   Compiling digest v0.11.3
+   Compiling uniffi_pipeline v0.33.0
+   Compiling sha1 v0.11.0
+   Compiling tungstenite v0.30.0
+   Compiling semver v1.0.28
+   Compiling cargo-platform v0.3.3
+   Compiling cargo_metadata v0.23.1
+   Compiling rustgram-plugins v1.3.0-b1 (/home/plus_minus/rustgram-ios-merged/crates/rustgram-plugins)
+   Compiling rustgram-config v1.3.0-b1 (/home/plus_minus/rustgram-ios-merged/crates/rustgram-config)
+   Compiling uniffi v0.33.0
+   Compiling tokio-tungstenite v0.30.0
+   Compiling tg-ws-proxy v1.3.0-b1 (/home/plus_minus/rustgram-ios-merged/crates/tg-ws-proxy)
+error[E0277]: `*mut std::ffi::c_void` cannot be sent between threads safely
+  --> crates/tg-ws-proxy/src/upstream.rs:48:20
+   |
+48 |               .spawn(move || {
+   |                ----- ^------
+   |                |     |
+   |  ______________|_____within this `{closure@crates/tg-ws-proxy/src/upstream.rs:48:20: 48:27}`
+   | |              |
+   | |              required by a bound introduced by this call
+49 | |                 loop {
+50 | |                     // Короткий таймаут: поток замечает остановку за ≤0.5 с.
+51 | |                     if reader_closed.load(Ordering::Acquire) {
+...  |
+66 | |             })
+   | |_____________^ `*mut std::ffi::c_void` cannot be sent between threads safely
+   |
+   = help: within `{closure@crates/tg-ws-proxy/src/upstream.rs:48:20: 48:27}`, the trait `std::marker::Send` is not implemented for `*mut std::ffi::c_void`
+note: required because `client` is used within this closure
+  --> crates/tg-ws-proxy/src/upstream.rs:54:68
+   |
+54 |                     let response = unsafe { td_json_client_receive(client, 0.5) };
+   |                                                                    ^^^^^^
+note: required by a bound in `std::thread::Builder::spawn`
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std/src/thread/builder.rs:185:4
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `tg-ws-proxy` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+=== 2026-12-07 21:53:02 build-ios-dependencies.sh ===
+info: component rust-std for target aarch64-apple-ios is up to date
+   Compiling tg-ws-proxy v1.3.0-b1 (/home/plus_minus/rustgram-ios-merged/crates/tg-ws-proxy)
+error: expected `;`, found keyword `struct`
+  --> crates/tg-ws-proxy/src/upstream.rs:47:46
+   |
+47 |             .name("tg-ws-proxy-tdlib".into())
+   |                                              ^ help: add `;` here
+48 |         struct SendPtr(*mut std::ffi::c_void);
+   |         ------ unexpected token
+
+error: expected expression, found `.`
+  --> crates/tg-ws-proxy/src/upstream.rs:52:13
+   |
+52 |             .spawn(move || {
+   |             ^ expected expression
+
+warning: unused import: `CStr`
+ --> crates/tg-ws-proxy/src/upstream.rs:9:16
+  |
+9 | use std::ffi::{CStr, CString, c_char};
+  |                ^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `tg-ws-proxy` (lib) generated 1 warning
+error: could not compile `tg-ws-proxy` (lib) due to 2 previous errors; 1 warning emitted

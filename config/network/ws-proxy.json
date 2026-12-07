@@ -1,0 +1,7 @@
+{
+  "ws_proxy_enabled": false,
+  "ws_proxy_bind": "127.0.0.1:8085",
+  "ws_proxy_heartbeat_secs": 30,
+  "ws_proxy_max_sessions": 4,
+  "ws_proxy_auth_token": ""
+}

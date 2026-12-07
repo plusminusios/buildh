@@ -1,0 +1,77 @@
+name: Rustgram
+
+options:
+  bundleIdPrefix: com.rustgram
+  deploymentTarget:
+    iOS: "16.0"
+  generateEmptyDirectories: true
+
+settingGroups:
+  rust_ffi:
+    SWIFT_VERSION: "5.0"
+    SWIFT_OBJC_BRIDGING_HEADER: Rustgram/Rustgram-Bridging-Header.h
+    HEADER_SEARCH_PATHS:
+      - "$(SRCROOT)/Rustgram"
+    LIBRARY_SEARCH_PATHS:
+      - "$(SRCROOT)/Rustgram/Libraries"
+    OTHER_LDFLAGS:
+      - "-lrustgram_core"
+      - "-lc++"
+      - "-lz"
+      - "-lobjc"
+      - "-framework Security"
+
+targets:
+  Rustgram:
+    type: application
+    platform: iOS
+    settings:
+      groups: [rust_ffi]
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rustgram.ios
+        TARGETED_DEVICE_FAMILY: "1,2"
+        CODE_SIGN_STYLE: Automatic
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Rustgram/Info.plist
+      properties:
+        CFBundleDisplayName: Rustgram
+        CFBundleShortVersionString: "1.3.0-b1"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        ITSAppUsesNonExemptEncryption: false
+        # Плагины exteraGram: .plugin/.py можно «Поделиться → Rustgram».
+        UTExportedTypeDeclarations:
+          - UTTypeIdentifier: app.rustgram.plugin
+            UTTypeDescription: "Плагин exteraGram"
+            UTTypeConformsTo: ["public.data"]
+            UTTypeTagSpecification:
+              public.filename-extension: ["plugin", "py"]
+        CFBundleDocumentTypes:
+          - CFBundleTypeName: "Плагин exteraGram"
+            LSHandlerRank: Owner
+            LSItemContentTypes: ["app.rustgram.plugin"]
+    sources:
+      - path: Rustgram
+        excludes:
+          - "Libraries/**"
+          - "Telegram-Config.plist"
+          - "Rustgram-Bridging-Header.h"
+          - "Generated/*.h"
+          - "Generated/*.modulemap"
+      - path: Rustgram/Telegram-Config.plist
+    preBuildScripts:
+      - name: Build Rust core and Swift bindings
+        script: |
+          bash "$SRCROOT/../scripts/build-ios-dependencies.sh"
+    dependencies:
+      - framework: Rustgram/Libraries/libtdjson-static.xcframework
+        embed: false
+
+schemes:
+  Rustgram:
+    build:
+      targets:
+        Rustgram: all
+    run:
+      config: Debug

@@ -1,0 +1,25 @@
+{
+  "id": "material-you",
+  "name": "Material You",
+  "light": {
+    "accent": 5849485,
+    "canvas": 16052474,
+    "surface": 16776191,
+    "tone": 15326719,
+    "on_accent": 16777215
+  },
+  "dark": {
+    "accent": 14073087,
+    "canvas": 1512225,
+    "surface": 2432562,
+    "tone": 4206933,
+    "on_accent": 1512477
+  },
+  "corner_radius": 16.0,
+  "typography": "default",
+  "animation_response": 0.16,
+  "animation_damping": 0.9,
+  "dot_grid": false,
+  "glass": false,
+  "morph_shapes": false
+}

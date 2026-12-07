@@ -1,0 +1,30 @@
+{
+  "schema_version": 2,
+  "appearance": {
+    "theme": "liquid-morph",
+    "dark_mode": "system",
+    "accent_override": null,
+    "corner_radius_override": null,
+    "accent_intensity": 1.0,
+    "animations": true,
+    "transparency": true
+  },
+  "performance": {
+    "log_level": "info",
+    "cache_max_messages_per_chat": 400,
+    "plugin_step_budget": 4000000
+  },
+  "network": {
+    "ws_proxy_enabled": false,
+    "ws_proxy_bind": "127.0.0.1:8085",
+    "ws_proxy_heartbeat_secs": 30,
+    "ws_proxy_max_sessions": 4,
+    "ws_proxy_auth_token": ""
+  },
+  "plugins": {
+    "engine_enabled": false
+  },
+  "developer": {
+    "debug_logs": false
+  }
+}
