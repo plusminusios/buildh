@@ -69,7 +69,7 @@ struct ChatListView: View {
                             ChatRow(chat: chat)
                         }
                         .listRowBackground(RustgramConversationRowBackground(isUnread: chat.unreadCount > 0))
-                        .listRowSeparator(appearance == .liquidmorph ? .visible : .hidden)
+                        .listRowSeparator(appearance == .liquidMorph ? .visible : .hidden)
                         .listRowSeparatorTint(appearance.palette.accent.opacity(0.20))
                     }
                     Button {
@@ -233,7 +233,7 @@ private struct ChatRow: View {
                 }
             }
         }
-        .padding(.vertical, appearance == .material3 ? 10 : 6)
+        .padding(.vertical, appearance == .materialYou ? 10 : 6)
         .contentShape(Rectangle())
         .accessibilityElement(children: .combine)
     }
@@ -258,11 +258,11 @@ struct Avatar: View {
         let palette = appearance.palette
         // Dot держит монохром: ни радуги инициалов, ни красного акцента —
         // иначе слабеет идентичность темы (см. design/visual-audit-pass-2.md).
-        let monochrome = appearance == .dot
+        let monochrome = appearance == .nothingUi
         let accent = monochrome
             ? palette.tone
-            : (appearance == .liquidmorph ? (tint ?? palette.accent) : palette.accent)
-        let radius = appearance == .liquidmorph ? size / 2 : min(appearance.cornerRadius, size / 3)
+            : (appearance == .liquidMorph ? (tint ?? palette.accent) : palette.accent)
+        let radius = appearance == .liquidMorph ? size / 2 : min(appearance.cornerRadius, size / 3)
         let shape = RoundedRectangle(cornerRadius: radius)
         Group {
             if let image {

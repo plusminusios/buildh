@@ -26,6 +26,7 @@ final class AppModel: ObservableObject {
     @Published var editingMessage: MessageInfo?
     @Published var searchQuery = ""
     @Published private(set) var searchResults: [MessageInfo] = []
+    @Published var searchResultChat: ChatInfo? = nil
     @Published private(set) var pinnedMessage: MessageInfo?
     @Published private(set) var gifts: [GiftInfo] = []
     @Published private(set) var receivedGifts: [ReceivedGiftInfo] = []
@@ -107,7 +108,7 @@ final class AppModel: ObservableObject {
         case .liquidMorph: uiTheme = .liquidMorph
         }
         let current = settings.appearance()
-        settings.setAppearance(UiAppearanceSettings(
+        settings.setAppearance(value: UiAppearanceSettings(
             theme: uiTheme,
             darkMode: darkMode,
             accentOverride: current.accentOverride,
@@ -124,7 +125,7 @@ final class AppModel: ObservableObject {
 
     /// Производительность: уровень журнала, кеш сообщений, бюджет плагинов.
     func savePerformance(logLevel: UiLogLevel, cacheMessages: UInt32, pluginBudget: UInt32) {
-        settings.setPerformance(UiPerformanceSettings(
+        settings.setPerformance(value: UiPerformanceSettings(
             logLevel: logLevel,
             cacheMaxMessagesPerChat: cacheMessages,
             pluginStepBudget: pluginBudget
@@ -141,7 +142,7 @@ final class AppModel: ObservableObject {
                                    heartbeatSecs: UInt32,
                                    maxSessions: UInt32,
                                    token: String) {
-        settings.setNetwork(UiNetworkSettings(
+        settings.setNetwork(value: UiNetworkSettings(
             wsProxyEnabled: enabled,
             wsProxyBind: bind,
             wsProxyHeartbeatSecs: heartbeatSecs,

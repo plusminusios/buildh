@@ -126,7 +126,7 @@ struct SettingsView: View {
     // MARK: - Оформление (Material You / NothingUI / Liquid Morph)
 
     private var appearanceSection: some View {
-        Section("Оформление") {
+        Section {
             ForEach(RustgramAppearance.allCases) { option in
                 Button {
                     storedAppearance = option.rawValue
@@ -167,6 +167,8 @@ struct SettingsView: View {
                         .foregroundStyle(.secondary)
                 }
             }
+        } header: {
+            Text("Оформление")
         } footer: {
             Text("Темы загружаются из конфигурации ядра и переопределяются файлами в Documents/config/themes.")
         }
@@ -175,7 +177,7 @@ struct SettingsView: View {
     // MARK: - Производительность
 
     private var performanceSection: some View {
-        Section("Производительность") {
+        Section {
             Picker("Уровень журнала", selection: $logLevel) {
                 Text("Ошибки").tag(UiLogLevel.error)
                 Text("Предупреждения").tag(UiLogLevel.warn)
@@ -203,6 +205,8 @@ struct SettingsView: View {
                 Text("10 млн").tag(Double(10_000_000))
             }
             .onChange(of: pluginBudget) { _ in pushPerformance() }
+        } header: {
+            Text("Производительность")
         } footer: {
             Text("Бюджет ограничивает один вызов интерпретатора плагинов: зависший плагин помечается ошибкой и не блокирует отправку.")
         }
@@ -211,7 +215,7 @@ struct SettingsView: View {
     // MARK: - Сеть: tg-ws-proxy
 
     private var networkSection: some View {
-        Section("Сеть · tg-ws-proxy") {
+        Section {
             Toggle("WebSocket-мост к TDLib", isOn: $proxyEnabled)
                 .onChange(of: proxyEnabled) { _ in pushNetwork() }
             if proxyEnabled {
@@ -244,6 +248,8 @@ struct SettingsView: View {
                     .foregroundStyle(.secondary)
                     .onAppear { model.refreshWsProxyStatus() }
             }
+        } header: {
+            Text("Сеть · tg-ws-proxy")
         } footer: {
             Text("Локальный WebSocket-мост к выделенному инстансу TDLib (отдельная сессия). Инструменты на устройстве говорят полным TDLib JSON API на ws://<адрес>. iOS может приостанавливать сокеты в фоне.")
         }

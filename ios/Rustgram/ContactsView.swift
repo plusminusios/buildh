@@ -2,6 +2,8 @@ import SwiftUI
 
 struct ContactsView: View {
     @ObservedObject var model: AppModel
+    var embeddedInTab: Bool = false
+    var onOpenChat: (() -> Void)? = nil
     @Environment(\.dismiss) private var dismiss
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var username = ""
@@ -31,7 +33,7 @@ struct ContactsView: View {
                     ForEach(model.contacts, id: \.id) { user in
                         Button {
                             model.openPrivateChat(userId: user.id)
-                            dismiss()
+                            if let onOpenChat { onOpenChat() } else if !embeddedInTab { dismiss() }
                         } label: {
                             HStack(spacing: 12) {
                                 Avatar(title: "\(user.firstName) \(user.lastName)", photoPath: user.photoPath, size: 40)

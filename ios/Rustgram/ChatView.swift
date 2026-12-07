@@ -356,7 +356,7 @@ struct ChatView: View {
     private var composer: some View {
         let palette = appearance.palette
         let fieldShape = RoundedRectangle(cornerRadius: appearance.cornerRadius)
-        let sendShape = RoundedRectangle(cornerRadius: appearance == .material3 ? 12 : appearance.cornerRadius)
+        let sendShape = RoundedRectangle(cornerRadius: appearance == .materialYou ? 12 : appearance.cornerRadius)
         let isEditing = model.editingMessage != nil
 
         return VStack(spacing: 0) {

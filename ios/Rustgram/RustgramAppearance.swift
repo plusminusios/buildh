@@ -30,9 +30,9 @@ enum RustgramAppearance: String, CaseIterable, Identifiable {
     /// Определения тем из Configuration Manager.
     private(set) static var definitions: [String: UiThemeDefinition] = [:]
     /// Глобальные настройки внешнего вида (из Rust-конфига).
-    private(set) static var animationsEnabled = true
-    private(set) static var transparencyEnabled = true
-    private(set) static var accentIntensity = 1.0
+    static var animationsEnabled = true
+    static var transparencyEnabled = true
+    static var accentIntensity = 1.0
 
     /// Загружает темы и параметры внешнего вида из Rust. Вызывается один раз
     /// при старте (RustgramApp) — после этого все view получают данные через
