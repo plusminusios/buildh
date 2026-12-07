@@ -42,6 +42,7 @@ jobs:
             ~/.cargo/git
             target
           key: ${{ runner.os }}-${{ runner.arch }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+          save-always: true
           restore-keys: |
             ${{ runner.os }}-${{ runner.arch }}-cargo-
 
@@ -56,6 +57,7 @@ jobs:
       - name: Generate Xcode project via XcodeGen
         run: |
           command -v xcodegen >/dev/null || HOMEBREW_NO_AUTO_UPDATE=1 brew install xcodegen
+          rm -f ios/Rustgram/*.example.plist
           (cd ios && xcodegen generate)
           ls -ld ios/Rustgram.xcodeproj
 
