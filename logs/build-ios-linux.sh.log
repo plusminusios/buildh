@@ -134,3 +134,5 @@ warning: unused import: `CStr`
 
 warning: `tg-ws-proxy` (lib) generated 1 warning
 error: could not compile `tg-ws-proxy` (lib) due to 2 previous errors; 1 warning emitted
+=== 2026-12-07 22:37:03 build-ios-linux.sh ===
+Нет Swift 6.4.0 в /home/plus_minus/kxbuild
