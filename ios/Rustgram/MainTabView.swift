@@ -35,7 +35,7 @@ struct MainTabView: View {
             .tag(2)
 
             NavigationStack {
-                SettingsView(model: model, embeddedInTab: true) {
+                SettingsView(model: model) {
                     archiveRequest += 1
                     selectedTab = 1
                 }
