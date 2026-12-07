@@ -20,6 +20,21 @@ jobs:
             ls -lh "$DIR/libtdjson.a"
           fi
 
+      - name: Enable online crates.io for Cargo
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          for name in (".cargo/config.toml", ".cargo/config"):
+              p = Path(name)
+              if p.exists():
+                  text = p.read_text()
+                  text = re.sub(r'(?ms)^\[source\.[^\]]+\]\n.*?(?=^\[|\Z)', '', text)
+                  text = re.sub(r'(?m)^\s*offline\s*=\s*true\s*$', 'offline = false', text)
+                  p.write_text(text)
+                  print(f"Updated {name}:\n{text}")
+          PY
+
       - name: Setup Rust iOS target
         run: rustup target add aarch64-apple-ios
 
@@ -40,7 +55,7 @@ jobs:
             -derivedDataPath build/DerivedData \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            CODE_SIGNING_IDENTITY="" \
+            CODE_SIGN_IDENTITY="" \
             build
 
       - name: Package unsigned IPA
