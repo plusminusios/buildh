@@ -17,8 +17,9 @@ jobs:
           DIR="ios/Rustgram/Libraries/libtdjson-static.xcframework/ios-arm64"
           if [ ! -f "$DIR/libtdjson.a" ]; then
             cat "$DIR"/libtdjson.a.gz.part-* | gunzip > "$DIR/libtdjson.a"
-            ls -lh "$DIR/libtdjson.a"
           fi
+          python3 scripts/repack-macos-archive.py "$DIR/libtdjson.a"
+          ls -lh "$DIR/libtdjson.a"
 
       - name: Enable online crates.io for Cargo
         run: |
